@@ -277,3 +277,7 @@ Stories planted in the data for demos:
    column names against the dictionary.
 4. **Persistence:** dashboards and the semantic layer currently live in localStorage and memory.
    Move them to a database for sharing and versioning.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Bundled libraries keep their own licenses (see `vendor/README.md`).
