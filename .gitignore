@@ -1,0 +1,22 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Dependencies & builds (none needed today; kept for future tooling)
+node_modules/
+dist/
+.cache/
+
+# Secrets — real LLM / BigQuery credentials must never be committed
+.env
+.env.*
+!.env.example
+*.pem
+*service-account*.json
+*credentials*.json
+
+# Local tool settings
+.claude/

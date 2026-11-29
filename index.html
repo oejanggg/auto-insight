@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Insight Studio PoC</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body data-role="business">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <span class="brand-name">Insight Studio</span>
+      <span class="badge">PoC · offline mock</span>
+    </div>
+    <div class="role-switch" role="radiogroup" aria-label="Viewing as">
+      <button role="radio" data-role="business" aria-checked="true">Business user</button>
+      <button role="radio" data-role="creator" aria-checked="false">BI creator</button>
+      <button role="radio" data-role="dev" aria-checked="false">Tools developer</button>
+    </div>
+    <div class="top-actions">
+      <span class="pill dev-only" id="adapterPill" title="Active adapters"></span>
+      <button class="icon-btn" id="themeBtn" title="Theme: auto">◐</button>
+      <button class="ghost-btn" id="resetBtn" title="Clear dashboard and re-seed examples">Reset demo</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <section class="side-section">
+        <h2 class="side-title">Try asking</h2>
+        <ul class="examples" id="examples"></ul>
+      </section>
+      <section class="side-section">
+        <h2 class="side-title">Fields <span class="hint">drag onto a chart</span></h2>
+        <p class="side-note creator-hide">Drop a dimension to break a chart down, or a measure to swap it.</p>
+        <p class="side-note creator-only">Edit descriptions &amp; synonyms — the LLM reads these to pick data.</p>
+        <div id="dictionary"></div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <form class="composer" id="composer">
+        <label for="question" class="visually-hidden">Ask a business question</label>
+        <textarea id="question" rows="2" placeholder="Ask a business question, e.g. “Why did revenue in the West drop last month?” or “Monthly revenue by channel for the last 12 months”"></textarea>
+        <div class="composer-row">
+          <span class="composer-hint">LLM reads the L4 data dictionary → writes BigQuery SQL → picks a chart → explains it. <kbd>⌘/Ctrl</kbd>+<kbd>Enter</kbd></span>
+          <button type="submit" class="primary-btn" id="askBtn">Ask</button>
+        </div>
+      </form>
+
+      <section class="pipeline" id="pipeline" hidden>
+        <ol class="steps" id="steps"></ol>
+      </section>
+
+      <div class="dash-head">
+        <h1 class="dash-title" id="dashTitle">Workspace dashboard</h1>
+        <span class="dash-meta" id="dashMeta"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <p>No charts yet. Ask a question above or pick an example.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Developer drawer -->
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Pipeline trace</h2>
+      <button class="icon-btn" id="drawerClose" title="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/echarts.min.js"></script>
+  <script src="vendor/alasql.min.js"></script>
+  <script src="vendor/Sortable.min.js"></script>
+  <script src="js/data.js?v=2"></script>
+  <script src="js/llm.js?v=2"></script>
+  <script src="js/viz.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
