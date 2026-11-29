@@ -1,5 +1,7 @@
 # Insight Studio — LLM-powered BI proof of concept
 
+**▶ [Try the live demo](https://oejanggg.github.io/auto-insight/)**: runs in your browser with no setup, sign-up or API keys.
+
 A conversational BI tool: a business user asks a question in plain language, an LLM reads the
 BigQuery **data dictionary**, writes **SQL** against the **L4 mart**, the platform turns the result into
 an **Apache ECharts** visualisation (recommended automatically, switchable by the user), and the LLM
